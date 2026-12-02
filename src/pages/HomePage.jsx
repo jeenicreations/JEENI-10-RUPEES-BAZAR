@@ -16,7 +16,6 @@ import { useStore } from '../context/StoreContext';
 
 export default function HomePage() {
   const { products, settings } = useStore();
-  const previewProducts = products.slice(0, 4);
 
   const scrollToFeatured = () => {
     const el = document.getElementById('featured-products');
@@ -88,22 +87,13 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-showcase" aria-label="Featured ₹10 Essentials Preview">
-            <div className="hero-showcase-header">
-              <span>DAILY ESSENTIALS PICK</span>
-              <span className="hero-price-stamp">ALL AT ₹10</span>
-            </div>
-
-            <div className="hero-mini-grid">
-              {previewProducts.map((item) => (
-                <Link key={item.id} to="/shop" className="hero-mini-item">
-                  <div className="hero-mini-img-wrap">
-                    <img src={item.image} alt={item.name} />
-                  </div>
-                  <div className="hero-mini-name">{item.name}</div>
-                  <span className="hero-mini-price">₹{item.price} ONLY</span>
-                </Link>
-              ))}
+          <div className="hero-right-feature">
+            <div className="hero-right-frame">
+              <img
+                src="/images/hero-right.jpg"
+                alt="JEENI 10 RUPEES BAZAAR Featured Portrait"
+                className="hero-right-img"
+              />
             </div>
           </div>
         </div>
